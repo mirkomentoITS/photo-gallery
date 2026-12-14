@@ -51,7 +51,7 @@ function App() {
 
 
   return (
-    <div className='layout'>
+    <div className='container'>
   
       <Sidebar/> 
       <Image/>
