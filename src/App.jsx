@@ -1,17 +1,61 @@
+import { useState, useEffect } from 'react';
+
 import Sidebar from './components/sidebar/Sidebar'
 import Image from './components/image/Image'
-import Thumbnail from './components/thumbnail/Thumbnail'
 import Gallery from './components/gallery/Gallery'
+
+import { loadPhotos } from './service/photos';
+
 
 
 function App() {
 
+  const [status, setStatus] = useState('idle');
+  const [photos, setPhotos] = useState([])
+
+
+  useEffect(() => {
+    getPhotos();
+  }, []);
+
+
+  async function getPhotos() {
+    setStatus("loading");
+    try {
+      const data = await loadPhotos();
+      setPhotos(data)                  
+      setTimeout(() => setStatus("success"), 2000);
+    } 
+    catch {
+      setStatus("error");          
+    }
+  }
+
+
+  if (status === "loading") {
+    return (
+      <p className='text-loading'>
+        Caricamento foto ...
+      </p>
+    );
+  }
+
+
+  if (status === "error") {
+    return (
+      <button className='btn-error' onClick={getPhotos}>
+        RIPROVA
+      </button>
+    );
+  }
+
+
   return (
     <div className='layout'>
   
-      <Sidebar/>  
+      <Sidebar/> 
       <Image/>
-      <Gallery/>
+      <Gallery list={photos}/>
 
     </div>
   )

@@ -1,11 +1,11 @@
 import styles from './Thumbnail.module.css'
 
 
-function Thumbnail ({  }) {
+function Thumbnail ({ photo }) {
 
   return (
-    <div>
-    
+    <div className={styles.image}>
+      <img src={photo.src.medium}/>
     </div>
   )
 }
