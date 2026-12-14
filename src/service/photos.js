@@ -1,7 +1,7 @@
 const url = 'https://api.pexels.com/v1';
 
 
-const API_KEY = '563492ad6f917000010000017f488949f5c24f7cb9fc4ad4069c1050';
+const API_KEY = 'CHIAVE';
 
 const options = {
   method: 'GET',
