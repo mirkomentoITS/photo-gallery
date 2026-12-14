@@ -4,8 +4,8 @@ import styles from './Thumbnail.module.css'
 function Thumbnail ({ photo }) {
 
   return (
-    <div className={styles.image}>
-      <img src={photo.src.medium}/>
+    <div className={styles.thumbnail}>
+      <img src={photo.src.landscape} alt={photo.alt}/>
     </div>
   )
 }

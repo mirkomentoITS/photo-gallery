@@ -1,0 +1,24 @@
+.thumbnail 
+{
+  width: 350px;
+  height: 150px;
+  border: 1px solid black;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+
+.thumbnail img 
+{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+.thumbnail:hover 
+{
+  transform: translateY(-5px);
+  cursor: pointer;
+}

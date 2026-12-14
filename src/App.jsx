@@ -24,7 +24,7 @@ function App() {
     try {
       const data = await loadPhotos();
       setPhotos(data)                  
-      setTimeout(() => setStatus("success"), 2000);
+      setTimeout(() => setStatus("success"), 500);
     } 
     catch {
       setStatus("error");          
