@@ -1,7 +1,8 @@
 .image
 {
+ grid-area: main;
  width: 90%;
  height: 100%;
  justify-self: center;
- border: 3px solid black;
+ border: 3px solid grey;
 }
