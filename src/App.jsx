@@ -1,10 +1,19 @@
-
+import Sidebar from './components/sidebar/Sidebar'
+import Image from './components/image/Image'
+import Thumbnail from './components/thumbnail/Thumbnail'
+import Gallery from './components/gallery/Gallery'
 
 
 function App() {
 
   return (
-    <h1>hello</h1>
+    <div className='layout'>
+  
+      <Sidebar/>  
+      <Image/>
+      <Gallery/>
+
+    </div>
   )
 }
 
