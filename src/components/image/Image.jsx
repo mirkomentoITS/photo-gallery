@@ -1,12 +1,15 @@
 import styles from './Image.module.css'
 
 
-function Image ({  }) {
+function Image ({ activePhoto }) {
+
+  if (!activePhoto) return null;
 
   return (
-    <div>
-    
-    </div>
+    <img className={styles.image}
+      src={activePhoto.src.landscape}
+      alt={activePhoto.alt}>
+    </img>
   )
 }
 

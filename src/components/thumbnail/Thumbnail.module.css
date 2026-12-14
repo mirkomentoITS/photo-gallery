@@ -3,9 +3,15 @@
   width: 300px;
   height: 150px;
   flex-shrink: 0;
-  border: 2px solid black;
+  border: 2px solid grey;
   overflow: hidden;
   transition: transform 0.2s;
+}
+
+
+.thumbnail.active 
+{
+  border: 3px solid orange;
 }
 
 
@@ -18,8 +24,3 @@
 }
 
 
-.thumbnail:hover 
-{
-  transform: translateY(-5px);
-  cursor: pointer;
-}

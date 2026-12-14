@@ -2,7 +2,7 @@ import Thumbnail from '../thumbnail/Thumbnail'
 import styles from './Gallery.module.css'
 
 
-function Gallery ({ list }) {
+function Gallery ({ list, activePhoto, setActivePhoto }) {
 
   return (
     <div className={styles.gallery}>
@@ -10,6 +10,8 @@ function Gallery ({ list }) {
         <Thumbnail 
           key={photo.id} 
           photo={photo}
+          isActive={activePhoto?.id === photo.id}
+          onSelect={() => setActivePhoto(photo)}
         />
       ))}
     </div>

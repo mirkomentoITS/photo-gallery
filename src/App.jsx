@@ -11,7 +11,8 @@ import { loadPhotos } from './service/photos';
 function App() {
 
   const [status, setStatus] = useState('idle');
-  const [photos, setPhotos] = useState([])
+  const [photos, setPhotos] = useState([]);
+  const [activePhoto, setActivePhoto] = useState(null);     //photos[0] ??
 
 
   useEffect(() => {
@@ -23,7 +24,9 @@ function App() {
     setStatus("loading");
     try {
       const data = await loadPhotos();
-      setPhotos(data)                  
+      setPhotos(data);
+      setActivePhoto(data[0] ?? null);   
+                    
       setTimeout(() => setStatus("success"), 500);
     } 
     catch {
@@ -53,9 +56,15 @@ function App() {
   return (
     <div className='container'>
   
-      <Sidebar/> 
-      <Image/>
-      <Gallery list={photos}/>
+      <Sidebar/>
+
+      <Image activePhoto={activePhoto}/>
+
+      <Gallery
+        list={photos}
+        activePhoto={activePhoto}
+        setActivePhoto={setActivePhoto}
+      />
 
     </div>
   )
